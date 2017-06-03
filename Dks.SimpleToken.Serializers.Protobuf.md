@@ -20,7 +20,7 @@ This grants smaller token size (compared to Json) which helps when transmitting 
 When creating a new `DefaultSecureTokenProvider` just provide a new instance of `ProtobufSecureTokenSerializer` inside the constructor:
 
 ```csharp
-var protector = new AESSecureTokenProtector(new AESEncryptionConfiguration { Key = "mySuperSecretKey" }); // we use the default one for this example
+var protector = new AESSecureTokenProtector(new AESEncryptionConfiguration("mySuperSecretKey")); // we use the default one for this example
 var serializer = new ProtobufSecureTokenSerializer();
 
 var provider = new DefaultSecureTokenProvider(serializer, protector);
