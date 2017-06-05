@@ -1,4 +1,4 @@
-Dks.SimpleToken.Validation.MVC6 [![NuGet Version](https://img.shields.io/nuget/v/Dks.SimpleToken.Serializers.Protobuf.svg?style=flat)](https://www.nuget.org/packages/Dks.SimpleToken.Validation.MVC6/) 
+Dks.SimpleToken.Validation.MVC6 [![NuGet Version](https://img.shields.io/nuget/v/Dks.SimpleToken.Validation.MVC6.svg?style=flat)](https://www.nuget.org/packages/Dks.SimpleToken.Validation.MVC6/) 
 =================
 
 ### Installation
