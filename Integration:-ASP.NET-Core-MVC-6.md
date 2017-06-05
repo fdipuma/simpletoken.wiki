@@ -36,7 +36,8 @@ public void ConfigureServices(IServiceCollection services)
         secureTokenHeader: "X-My-Custom-Header",
         secureTokenQueryParameter: "my-custom-query-string-parameter"
     )); // register options for retrieving token from header and/or query string
-   
+    // default values are `X-Secure-Token` for header and `token` for query string
+
     services.AddMvc();
 }
 ````
