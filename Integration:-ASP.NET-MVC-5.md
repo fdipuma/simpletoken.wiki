@@ -35,32 +35,26 @@ public class MvcApplication : System.Web.HttpApplication
         RouteConfig.RegisterRoutes(RouteTable.Routes);
         BundleConfig.RegisterBundles(BundleTable.Bundles);
 
-        // SimpleToken config
-        var provider = DefaultSecureTokenProvider.Create(new AESEncryptionConfiguration("mySuperSecretKey"));
-        var options = new ValidateFilterOptions();
+        // configure HTTP header and/or query string parameter where to retrieve the token (optional)
+        // default values are `X-Secure-Token` for header and `token` for query string
+        var options = new ValidateFilterOptions("Custom-Header", "custom-query-param");
+
+        // configure SimpleToken using the DEFAULT implementation:
+        AESEncryptionConfiguration aesConfig = new AESEncryptionConfiguration("mySuperSecretKey");
+        MvcSimpleTokenValidator.ConfigureFilter(aesConfig, options); // options parameter is optional
+
+        // OR configure using custom ISecureTokenProvider and ISecureTokenSerializer instances
+        ISecureTokenProtector protector = GetMyCustomProtector(); // create a custom protector instance
+        ISecureTokenSerializer serializer = GetMyCustomSerializer(); // create a custom serializer instance
+        MvcSimpleTokenValidator.ConfigureFilter(protector, serializer, options); // options parameter is optional
+
+        // OR configure using a custom ISecureTokenProvider instance
+        var provider = GetMyCustomProvider(); // create a custom provider instance
         MvcSimpleTokenValidator.ConfigureFilter(provider, options); // second parameter is optional
     }
 }
 ```
-There are also two more overload of `MvcSimpleTokenValidator.ConfigureFilter` that allow to configure the filter differently:
-
-```csharp
-// configure using custom protector and serializer instances:
-
-ISecureTokenProtector protector = GetMyCustomProtector(); // create a custom protector instance
-ISecureTokenSerializer serializer = GetMyCustomSerializer(); // create a custom serializer instance
-
-MvcSimpleTokenValidator.ConfigureFilter(protector, serializer, options); // options parameter is optional
-```
-
-```csharp
-// configure using the default implementation with AES configuration:
-
-AESEncryptionConfiguration aesConfig = new AESEncryptionConfiguration("mySuperSecretKey");
-
-MvcSimpleTokenValidator.ConfigureFilter(aesConfig, options); // options parameter is optional
-```
-
+By default the Filter will check for the token inside the `X-Secure-Token` header, and if not found inside `token` query string parameter.
 
 Use inside controllers:
 
