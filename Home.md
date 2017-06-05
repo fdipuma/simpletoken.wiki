@@ -1,8 +1,11 @@
 # Dks.SimpleToken
 
 #### How to:
- - [[Serialize tokens using Protobuf instead of Json|Protobuf Serialization]]
- - [[Protect tokens using `System.Web` utilities like MachineKey and FormsAuthenticationTicket|System.Web Utilities]]
+ - [[Integrate with ASP.NET Core MVC 6|Integration: ASP.NET Core MVC 6]]
+ - [[Integrate with ASP.NET MVC 5|Integration: ASP.NET MVC 5]]
+ - [[Integrate with ASP.NET Web API 2|Integration: ASP.NET Web API 2]]
+ - [[Serialize tokens using Protobuf instead of Json|Serialization: Protobuf]]
+ - [[Protect tokens using `System.Web` utilities like MachineKey and FormsAuthenticationTicket|Utilities: System.Web]]
 
 ## Quick Start
 
